@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Works | Multimedia Specialist</title>
+<style>
+body { 
+    font-family: Arial, sans-serif; 
+    margin:0; 
+    overflow-x: hidden;
+    background: #0d0d0d; /* tech dark background */
+    color:#fff;
+}
+
+/* Tech-style background */
+body::before {
+    content: '';
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: radial-gradient(#4DB6AC 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.05;
+    z-index: -2;
+}
+body::after {
+    content: '';
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.02),
+        rgba(255,255,255,0.02) 1px,
+        transparent 1px,
+        transparent 5px
+    );
+    z-index: -1;
+}
+
+/* Header */
+header { 
+    background: rgba(0, 0, 0, 0.7); 
+    padding:25px 80px; 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    position: sticky;
+    top:0;
+    z-index:1000;
+}
+header h1 { color:#4DB6AC; margin:0; font-size:36px; }
+nav a { margin-left:30px; text-decoration:none; font-weight:bold; color:#4DB6AC; transition: color 0.3s, text-shadow 0.3s; font-size:24px; }
+nav a:hover { color:#8E24AA; text-shadow: 0 0 10px #8E24AA; }
+
+/* Section */
+section {
+    min-height: 80vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:50px;
+    gap:30px;
+}
+
+h2 { 
+    color:#8E24AA; 
+    font-size:42px; 
+    margin-bottom:30px; 
+    opacity: 0;
+    text-shadow: 0 0 15px #8E24AA;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.works-container { 
+    display:grid; 
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); 
+    gap:25px; 
+    width:100%; 
+    max-width:1200px; 
+}
+
+.work-card { 
+    background: rgba(255,255,255,0.1); 
+    border-radius:15px; 
+    padding:15px; 
+    text-align:center; 
+    transition: transform 0.5s, box-shadow 0.5s; 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    height: 350px;
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.work-card:hover { 
+    transform: scale(1.05) translateY(-5px);
+    box-shadow:0 0 25px #4DB6AC;
+}
+
+.work-card img, .work-card video { 
+    width:100%; 
+    height: 200px; 
+    object-fit: cover; 
+    border-radius:10px; 
+    margin-bottom:15px; 
+}
+
+.work-card h3 { 
+    color:#8E24AA; 
+    margin-bottom:10px; 
+    font-size:22px; 
+}
+
+footer { 
+    text-align:center; 
+    padding:20px; 
+    background: rgba(0,0,0,0.7); 
+    color:#4DB6AC; 
+    margin-top:50px; 
+}
+
+/* Responsive */
+@media (max-width:900px) {
+    header { padding:20px 40px; }
+    nav a { font-size:18px; margin-left:20px; }
+    h2 { font-size:34px; }
+    .work-card h3 { font-size:20px; }
+    .work-card img, .work-card video { height: 180px; }
+    .work-card { height: 300px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Ana Jean Sumido</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="works.html">Works</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section>
+    <h2 id="works-heading">My Works</h2>
+    <div class="works-container">
+        <div class="work-card"><img src="image/22.jpg" alt="Creative Editing"><h3>Creative Editing</h3></div>
+        <div class="work-card"><video controls muted><source src="image/31.mp4" type="video/mp4">Your browser does not support the video tag.</video><h3>Videography</h3></div>
+        <div class="work-card"><img src="image/23.jpg" alt="Creative Editing"><h3>Creative Editing</h3></div>
+        <div class="work-card"><img src="image/24.jpg" alt="Creative Editing"><h3>Creative Editing</h3></div>
+        <div class="work-card"><img src="image/25 photo.jpg" alt="Photography"><h3>Photography</h3></div>
+        <div class="work-card"><img src="image/26 photo.jpg" alt="Photography"><h3>Photography</h3></div>
+        <div class="work-card"><img src="image/27.jpg" alt="Creative Editing"><h3>Creative Editing</h3></div>
+        <div class="work-card"><img src="image/28.jpg" alt="Photography"><h3>Photography</h3></div>
+        <div class="work-card"><img src="image/29 photo.jpg" alt="Photography"><h3>Photography</h3></div>
+        <div class="work-card"><img src="image/30 photo.jpg" alt="Photography"><h3>Photography</h3></div>
+        <div class="work-card"><video controls muted><source src="image/37.mp4" type="video/mp4">Your browser does not support the video tag.</video><h3>Videography</h3></div>
+        <div class="work-card"><video controls muted><source src="image/36.mp4" type="video/mp4">Your browser does not support the video tag.</video><h3>Videography</h3></div>
+    </div>
+    </div>
+</section>
+
+
+<script>
+    // Fade in heading
+    window.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('works-heading').style.opacity = 1;
+
+        // Animate cards on load
+        const cards = document.querySelectorAll('.work-card');
+        cards.forEach((card, index) => {
+            setTimeout(() => {
+                card.style.opacity = 1;
+                card.style.transform = 'translateY(0)';
+            }, 200 * index);
+        });
+    });
+</script>
+
+</body>
+</html>
+
+
+

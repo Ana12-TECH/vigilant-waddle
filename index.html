@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | Multimedia Specialist</title>
+<style>
+/* --- Body & General --- */
+body { 
+    font-family: Arial, sans-serif; 
+    margin:0; 
+    overflow-x: hidden;
+    background: #0d0d0d;
+    color:#fff;
+}
+
+/* --- Tech-style animated background */
+body::before {
+    content: '';
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: radial-gradient(#4DB6AC 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.1;
+    z-index: -2;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,0.05), rgba(255,255,255,0.05) 1px, transparent 1px, transparent 5px);
+    z-index: -1;
+}
+
+/* --- Header --- */
+header { 
+    background: rgba(0, 0, 0, 0.7); 
+    padding:25px 80px; 
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center; 
+    position: sticky;
+    top:0;
+    z-index: 100;
+}
+
+header h1 { 
+    color:#4DB6AC; 
+    margin:0;
+    font-size:36px;
+}
+
+/* --- NAV LINKS --- */
+nav a { 
+    margin-left:30px; 
+    text-decoration:none; 
+    font-weight:bold; 
+    color:#4DB6AC; 
+    transition: color 0.3s ease;
+    font-size:22px; 
+}
+
+nav a:hover { 
+    color:#8E24AA; 
+}
+
+/* --- Hero Section --- */
+section {
+    min-height: 80vh;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding:50px;
+    gap:50px;
+}
+
+.text-box { 
+    max-width: 700px;
+    text-align: left;
+}
+
+.text-box p:first-of-type {
+    font-size:90px;  
+    font-weight: bold;
+    margin: 0 0 15px 0;
+    line-height: 1.1;
+    color: #4DB6AC; 
+}
+
+h2 {
+    font-size:80px;   
+    margin-bottom:30px;
+    font-weight:bold;
+    line-height: 1.1;
+    color: #8E24AA;
+    white-space: nowrap;
+    text-shadow: 0 0 5px #8E24AA, 0 0 10px #8E24AA;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    0% { text-shadow: 0 0 5px #8E24AA, 0 0 10px #8E24AA; }
+    50% { text-shadow: 0 0 10px #8E24AA, 0 0 20px #8E24AA; }
+    100% { text-shadow: 0 0 5px #8E24AA, 0 0 10px #8E24AA; }
+}
+
+.text-box p:last-of-type {
+    font-size:30px;  
+    line-height:1.5;
+    color: #4DB6AC;
+}
+
+/* --- Profile Image --- */
+.hero-img img {
+    max-height: 80vh; /* fit within screen height */
+    width: auto;       /* maintain aspect ratio */
+    border-radius: 15px;
+    border: none;
+    transition: transform 0.5s ease;
+}
+
+.hero-img img:hover {
+    transform: scale(1.03);
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    section {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap:40px;
+    }
+    .text-box p:first-of-type,
+    h2 {
+        font-size:60px;
+    }
+    h2 {
+        font-size:55px;
+    }
+    .text-box p:last-of-type {
+        font-size:22px;
+    }
+    .hero-img img {
+        max-height: 50vh;
+        width: auto;
+    }
+    nav a {
+        font-size:18px; 
+        margin-left:20px; 
+    }
+    header {
+        padding:20px 40px; 
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Ana Jean Sumido</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="works.html">Works</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section>
+    <div class="text-box">
+        <p>Hi I am</p>
+        <h2 id="typing-name"></h2>
+        <p>I create clean, intuitive, and visually compelling multimedia content including photography, videography, and creative editing delivering designs that make a strong impact.</p>
+    </div>
+
+    <div class="hero-img">
+        <img src="image/profile-removebg-preview.png" alt="Profile Image">
+    </div>
+</section>
+
+<script>
+const name = "Ana Jean Sumido";
+const typingElement = document.getElementById("typing-name");
+let index = 0;
+
+function type() {
+    if(index < name.length){
+        typingElement.innerHTML += name.charAt(index);
+        index++;
+        setTimeout(type, 150);
+    }
+}
+window.onload = type;
+</script>
+
+</body>
+</html>
+
